@@ -1,0 +1,3 @@
+document.getElementById('year').textContent = new Date().getFullYear();
+const form = document.getElementById('buyForm');
+if (form) form.addEventListener('submit', async e => { e.preventDefault(); const msg=document.getElementById('msg'); msg.textContent='Presmerúvam na bezpečnú platbu...'; const res=await fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value})}); const data=await res.json(); if(data.url) location.href=data.url; else msg.textContent=data.error || 'Platbu sa nepodarilo spustiť.'; });
